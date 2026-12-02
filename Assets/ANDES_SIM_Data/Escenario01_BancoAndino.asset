@@ -1,0 +1,249 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be622c0b20ef34249a5ecd0785d7c1ac, type: 3}
+  m_Name: Escenario01_BancoAndino
+  m_EditorClassIdentifier: ANDES_SIM::ScenarioData
+  scenarioNumber: ESCENARIO 01
+  scenarioName: "Oficina de Pagos \xB7 Banco Andino"
+  dateText: 29 de enero de 2015
+  weekdayText: jueves
+  bankName: BANCO ANDINO
+  employeeName: Carla Mendoza
+  employeeEmail: cmendoza@bancoandino.pe
+  terminalId: SWIFT-TERM-01
+  mailClient: ANDES-MAIL v2.4
+  senderName: Rasel Ahlam
+  senderEmail: rasel.ahlam.hr@mail-jobs-external.org
+  attachmentName: Curriculum_RaselAhlam.pdf.exe
+  attachmentSize: 284 KB
+  shortLink: bit.ly/cv-rasel-download
+  mailboxCount: 16
+  infectedPcs: 3
+  evidenceTotal: 5
+  defenseTotal: 3
+  riskText: US$ 951 millones
+  riskShort: US$ 951 M
+  evidences:
+  - id: ev_remitente
+    number: 1
+    tag: "SE\xD1AL 1 \xB7 REMITENTE EXTERNO"
+    title: "Se\xF1al 1 \u2013 Remitente Externo"
+    shortLabel: "Se\xF1al 1: Remitente externo"
+    description: Correo de Rasel Ahlam (rasel.ahlam.hr@mail-jobs-external.org) enviado con copia a 16 buzones internos del banco, sin filtro Sandbox.
+    forensic: "DE:  rasel.ahlam.hr@mail-jobs-external.org\nCC:  16 buzones internos\nDominio externo no verificado \xB7 adjunto ejecutable\nFiltro Sandbox: DESACTIVADO (2016)"
+    defenseHint: "Defensa 2026: la C\xE1psula de Cuarentena Sandbox retiene el correo externo antes de que llegue a los 16 buzones."
+    voiceId: ev_remitente
+  - id: ev_ingenieria
+    number: 2
+    tag: "SE\xD1AL 2 \xB7 INGENIER\xCDA SOCIAL"
+    title: "Se\xF1al 2 \u2013 Ingenier\xEDa Social"
+    shortLabel: "Se\xF1al 2: Ingenier\xEDa social"
+    description: "El mensaje pide \xABHabilitar contenido / Macros\xBB para ver sus supuestas referencias bancarias. Apela a la urgencia y a la curiosidad para que la v\xEDctima ejecute el c\xF3digo por su cuenta."
+    forensic: "Frase clave: \xABdescargue mi hoja de vida hoy mismo y presione Habilitar contenido / Macros\xBB\nT\xE9cnica: ingenier\xEDa social \xB7 se\xF1uelo de empleo\nObjetivo: ejecutar c\xF3digo malicioso oculto"
+    defenseHint: 'Defensa 2026: el Sandbox detona el archivo aislado; aunque la persona haga clic, nada toca la red del banco.'
+    voiceId: ev_ingenieria
+  - id: ev_doble_ext
+    number: 3
+    tag: "SE\xD1AL 3 \xB7 DOBLE EXTENSI\xD3N"
+    title: "Se\xF1al 3 \u2013 Doble Extensi\xF3n"
+    shortLabel: "Se\xF1al 3: Doble extensi\xF3n"
+    description: "El adjunto Curriculum_RaselAhlam.pdf.exe (284 KB) parece un PDF, pero es un ejecutable. Llega oculto detr\xE1s de un enlace acortado."
+    forensic: "Archivo:  Curriculum_RaselAhlam.pdf.exe\nTama\xF1o:   284 KB\nExtensi\xF3n real: .exe (ejecutable)\nEnlace:   https://bit.ly/cv-rasel-download"
+    defenseHint: "Defensa 2026: la cuarentena analiza el .pdf.exe en un entorno aislado y bloquea la doble extensi\xF3n."
+    voiceId: ev_doble_ext
+  - id: ev_postit
+    number: 4
+    tag: "EVIDENCIA 4 \xB7 CREDENCIALES"
+    title: Post-It de Credenciales
+    shortLabel: "Post-It con contrase\xF1as"
+    description: "Nota f\xEDsica con contrase\xF1as escritas, pegada en el monitor de Carla Mendoza (cmendoza@bancoandino.pe). Cualquiera que pase puede copiarlas."
+    forensic: 'usr:  cmendoza
+
+      pass: Andino2015*
+
+      Riesgo: credenciales SWIFT expuestas, sin segundo factor'
+    defenseHint: 'Defensa 2026: el Escudo Gestor de Claves + MFA elimina el Post-It y exige un segundo factor.'
+    voiceId: ev_postit
+  - id: ev_switch
+    number: 5
+    tag: "EVIDENCIA 5 \xB7 RED SIN SEGMENTAR"
+    title: Switch de Red sin Segmentar
+    shortLabel: Switch de red sin segmentar
+    description: "Conexi\xF3n directa, sin aislamiento, entre las PCs administrativas y la red cr\xEDtica de transferencias SWIFT. Un equipo infectado puede llegar hasta los servidores de pagos."
+    forensic: "VLAN \xFAnica: oficina + SWIFT\nFirewall interno: AUSENTE\nSegmentaci\xF3n: NINGUNA\nRuta directa: PC administrativa \u2192 red SWIFT"
+    defenseHint: 'Defensa 2026: el Firewall de Aislamiento sella el Switch y separa las PCs de la red SWIFT.'
+    voiceId: ev_switch
+  defenses:
+  - id: def_sandbox
+    title: "C\xE1psulas de Cuarentena Sandbox"
+    shortLabel: Cuarentena Sandbox
+    description: Atrapan el correo y detonan el .pdf.exe en un entorno aislado.
+    voiceId: def_sandbox
+  - id: def_mfa
+    title: Escudo Gestor de Claves + MFA
+    shortLabel: Escudo Claves + MFA
+    description: Asegura el puesto de Carla eliminando el riesgo del Post-It.
+    voiceId: def_mfa
+  - id: def_firewall
+    title: Firewall de Aislamiento
+    shortLabel: Firewall de Aislamiento
+    description: Sella el Switch SWIFT con un escudo azul/verde.
+    voiceId: def_firewall
+  shots:
+  - title: "Inmersi\xF3n por el Portal Cu\xE1ntico"
+    voiceId: toma1
+    rigPosition: {x: 0, y: 0, z: -5.5}
+    lookAt: {x: 0, y: 1.8, z: 3}
+    lookAt2: {x: 0, y: 0, z: 0}
+    emotion: happy
+    evt: PORTAL_INTRO
+  - title: "El Se\xF1uelo de \xABRasel Ahlam\xBB (16 Buzones)"
+    voiceId: toma2
+    rigPosition: {x: 0, y: 0, z: 2.9}
+    lookAt: {x: 0, y: 1.4, z: 9}
+    lookAt2: {x: 0, y: 0, z: 0}
+    emotion: curious
+    evt: ENVELOPES_FLY
+  - title: El Clic Fatal en el Puesto de Carla
+    voiceId: toma3
+    rigPosition: {x: -6.6, y: 0, z: 1.2}
+    lookAt: {x: -8.3, y: 1.5, z: 1.2}
+    lookAt2: {x: 0, y: 0, z: 0}
+    emotion: worried
+    evt: FATAL_CLICK
+  - title: Credenciales en Post-It y Secuestro de Red
+    voiceId: toma4
+    rigPosition: {x: -6.6, y: 0, z: 1.2}
+    lookAt: {x: -8.3, y: 1.05, z: 1.95}
+    lookAt2: {x: 2, y: 0.1, z: 0}
+    emotion: alert
+    evt: CABLE_INFECT
+  - title: Apertura del Backdoor Lazarus
+    voiceId: toma5
+    rigPosition: {x: 6.3, y: 0, z: 2.5}
+    lookAt: {x: 9.2, y: 1.6, z: 2.5}
+    lookAt2: {x: 0, y: 0, z: 0}
+    emotion: alert
+    evt: BACKDOOR_OPEN
+  - title: "Pulso Temporal: \xA1Toma el Control en VR!"
+    voiceId: toma6
+    rigPosition: {x: -6.6, y: 0, z: 1.2}
+    lookAt: {x: -8.3, y: 1.5, z: 1.2}
+    lookAt2: {x: 0, y: 0, z: 0}
+    emotion: hope
+    evt: EMP_REWIND
+  lines:
+  - id: welcome
+    text: "\xA1Hola! Soy ANDES-BOT, tu asistente de seguridad del Banco Andino. Bienvenido al Escenario 1: la Oficina de Pagos Internacionales. Hoy es jueves 29 de enero de 2015."
+    voice: "\xA1Hola! Soy Andes Bot, tu asistente de seguridad del Banco Andino. Bienvenido al Escenario uno: la Oficina de Pagos Internacionales. Hoy es jueves, veintinueve de enero de dos mil quince."
+  - id: welcome2
+    text: "Vas a vivir c\xF3mo un correo falso de \xABRasel Ahlam\xBB abri\xF3 la puerta a un ataque contra la red SWIFT. Elige tu modo y mira la recreaci\xF3n en 6 tomas, o salta directo a la simulaci\xF3n."
+    voice: "Vas a vivir c\xF3mo un correo falso de Rasel Alam abri\xF3 la puerta a un ataque contra la red Suift. Elige tu modo y mira la recreaci\xF3n en seis tomas, o salta directo a la simulaci\xF3n."
+  - id: gaze_help
+    text: "Para activar cualquier bot\xF3n solo m\xEDrelo fijamente: la ret\xEDcula se llena en 1.1 segundos y se activa sola."
+    voice: "Para activar cualquier bot\xF3n, solo m\xEDralo fijamente: la ret\xEDcula se llena en un segundo y una d\xE9cima, y se activa sola."
+  - id: mode_attack
+    text: 'Modo Ataque 2016: sin filtro Sandbox ni MFA, abrir el archivo Curriculum_RaselAhlam.pdf.exe infecta 3 estaciones y abre el Backdoor hacia la red SWIFT.'
+    voice: "Modo Ataque dos mil diecis\xE9is: sin filtro s\xE1ndbox ni eme efe a, abrir el archivo Curriculum Rasel Alam punto pe de efe punto exe infecta tres estaciones y abre una puerta trasera hacia la red Suift."
+  - id: mode_defense
+    text: "\xA1Modo Defensa 2026 desplegado! Aparecieron 3 controles 3D: Cuarentena Sandbox, Escudo de Claves con MFA y Firewall de Aislamiento. M\xEDralos para activarlos."
+    voice: "\xA1Modo Defensa dos mil veintis\xE9is desplegado! Aparecieron tres controles tridimensionales: Cuarentena s\xE1ndbox, Escudo de Claves con eme efe a, y F\xE1irwol de Aislamiento. M\xEDralos para activarlos."
+  - id: toma1
+    text: Viajemos al jueves 29 de enero de 2015. Observa los puestos operativos, los cables en el suelo y nuestro Switch central de red.
+    voice: Viajemos al jueves veintinueve de enero de dos mil quince. Observa los puestos operativos, los cables en el suelo y nuestro suich central de red.
+  - id: toma2
+    text: "A las 09:42 de la ma\xF1ana, 16 trabajadores recibieron un correo amable de \xABRasel Ahlam\xBB buscando empleo. Mira c\xF3mo los sobres hologr\xE1ficos cruzan la oficina e impactan en los monitores."
+    voice: "A las nueve y cuarenta y dos de la ma\xF1ana, diecis\xE9is trabajadores recibieron un correo amable de Rasel Alam buscando empleo. Mira c\xF3mo los sobres hologr\xE1ficos cruzan la oficina e impactan en los monitores."
+  - id: toma3
+    text: "Aqu\xED trabajaba Carla Mendoza, operadora SWIFT. Sin filtro Sandbox, al menos 3 computadoras intentaron abrir el archivo Curriculum_RaselAhlam.pdf.exe. \xA1Un solo clic bast\xF3 para comprometer su estaci\xF3n!"
+    voice: "Aqu\xED trabajaba Carla Mendoza, operadora Suift. Sin filtro s\xE1ndbox, al menos tres computadoras intentaron abrir el archivo Curriculum Rasel Alam punto pe de efe punto exe. \xA1Un solo clic bast\xF3 para comprometer su estaci\xF3n!"
+  - id: toma4
+    text: "\xA1Mira ese Post-It amarillo con las credenciales anotadas a la vista! Mientras tanto, pulsos rojos de infecci\xF3n viajan por los cables del suelo directamente hacia el Switch de red."
+    voice: "\xA1Mira ese Post it amarillo con las credenciales anotadas a la vista! Mientras tanto, pulsos rojos de infecci\xF3n viajan por los cables del suelo directamente hacia el suich de red."
+  - id: toma5
+    text: "\xA1Alerta roja! Sobre el Switch central se abre una puerta trasera silenciosa. Lazarus obtiene acceso interno para espiar durante todo un a\xF1o antes de intentar robar 951 millones de d\xF3lares."
+    voice: "\xA1Alerta roja! Sobre el suich central se abre una puerta trasera silenciosa. L\xE1zarus obtiene acceso interno para espiar durante todo un a\xF1o, antes de intentar robar novecientos cincuenta y un millones de d\xF3lares."
+  - id: toma6
+    text: "Lanzo un pulso electromagn\xE9tico para rebobinar la escena. Ahora t\xFA tienes el mando: explora las 5 evidencias con tu mirada y alterna entre Modo Ataque 2016 y Modo Defensa 2026."
+    voice: "Lanzo un pulso electromagn\xE9tico para rebobinar la escena. Ahora t\xFA tienes el mando: explora las cinco evidencias con tu mirada y alterna entre Modo Ataque dos mil diecis\xE9is y Modo Defensa dos mil veintis\xE9is."
+  - id: tp_portal
+    text: "Portal Cu\xE1ntico de Entrada. Desde aqu\xED puedes cambiar de modo o volver a empezar."
+    voice: 
+  - id: tp_carla
+    text: 'Puesto de Carla Mendoza, terminal SWIFT cero uno. Mira su monitor: tiene abierto el correo de Rasel Ahlam y un Post-It pegado en la pantalla.'
+    voice: 'Puesto de Carla Mendoza, terminal Suift cero uno. Mira su monitor: tiene abierto el correo de Rasel Alam y un Post it pegado en la pantalla.'
+  - id: tp_analistas
+    text: "Zona de Analistas: 16 buzones internos recibieron copia del correo malicioso. Mira cualquier estaci\xF3n para ver su buz\xF3n."
+    voice: "Zona de Analistas: diecis\xE9is buzones internos recibieron copia del correo malicioso. Mira cualquier estaci\xF3n para ver su buz\xF3n."
+  - id: tp_switch
+    text: "Switch de Red SWIFT. Este rack conecta las PCs de la oficina con la red cr\xEDtica de transferencias."
+    voice: "Suich de Red Suift. Este rack conecta las pe ces de la oficina con la red cr\xEDtica de transferencias."
+  - id: mail_hint
+    text: "Marca las tres se\xF1ales de phishing del correo: el remitente, el mensaje y el archivo adjunto."
+    voice: 
+  - id: ev_remitente
+    text: "Se\xF1al 1, remitente externo: Rasel Ahlam escribe desde un dominio no verificado y envi\xF3 el mensaje con copia a 16 buzones internos, sin pasar por ning\xFAn filtro Sandbox."
+    voice: "Se\xF1al uno, remitente externo: Rasel Alam escribe desde un dominio no verificado, y envi\xF3 el mensaje con copia a diecis\xE9is buzones internos, sin pasar por ning\xFAn filtro s\xE1ndbox."
+  - id: ev_ingenieria
+    text: "Se\xF1al 2, ingenier\xEDa social: el mensaje pide presionar \xABHabilitar contenido o Macros\xBB para ver sus referencias bancarias. Es un truco para que la v\xEDctima ejecute el c\xF3digo por s\xED misma."
+    voice: "Se\xF1al dos, ingenier\xEDa social: el mensaje pide presionar Habilitar contenido o Macros para ver sus referencias bancarias. Es un truco para que la v\xEDctima ejecute el c\xF3digo por s\xED misma."
+  - id: ev_doble_ext
+    text: "Se\xF1al 3, doble extensi\xF3n: el adjunto parece un PDF, pero termina en punto exe. Es un ejecutable de 284 kilobytes, escondido detr\xE1s de un enlace acortado."
+    voice: "Se\xF1al tres, doble extensi\xF3n: el adjunto parece un pe de efe, pero termina en punto exe. Es un ejecutable de doscientos ochenta y cuatro kilobytes, escondido detr\xE1s de un enlace acortado."
+  - id: ev_postit
+    text: "Evidencia 4: una nota f\xEDsica con contrase\xF1as, pegada en el monitor de Carla Mendoza. Cualquiera que pase por la oficina puede leer y copiar sus credenciales SWIFT."
+    voice: "Evidencia cuatro: una nota f\xEDsica con contrase\xF1as, pegada en el monitor de Carla Mendoza. Cualquiera que pase por la oficina puede leer y copiar sus credenciales Suift."
+  - id: ev_switch
+    text: "Evidencia 5: el Switch no est\xE1 segmentado. Las PCs administrativas tienen conexi\xF3n directa con la red de transferencias SWIFT, as\xED que un solo equipo infectado llega hasta los pagos."
+    voice: "Evidencia cinco: el suich no est\xE1 segmentado. Las pe ces administrativas tienen conexi\xF3n directa con la red de transferencias Suift, as\xED que un solo equipo infectado llega hasta los pagos."
+  - id: attack_exec
+    text: "\xA1BRECHA EJECUTADA! El archivo malicioso infect\xF3 3 estaciones, los paquetes rojos viajan al Switch y se abri\xF3 el Backdoor hacia la red SWIFT. Hay 951 millones de d\xF3lares en riesgo."
+    voice: "\xA1Brecha ejecutada! El archivo malicioso infect\xF3 tres estaciones, los paquetes rojos viajan al suich y se abri\xF3 una puerta trasera hacia la red Suift. Hay novecientos cincuenta y un millones de d\xF3lares en riesgo."
+  - id: def_sandbox
+    text: "\xA1Cuarentena Sandbox activada! Las c\xE1psulas atraparon el correo y el archivo .pdf.exe deton\xF3 en un entorno aislado, sin tocar la red del banco."
+    voice: "\xA1Cuarentena s\xE1ndbox activada! Las c\xE1psulas atraparon el correo y el archivo punto pe de efe punto exe deton\xF3 en un entorno aislado, sin tocar la red del banco."
+  - id: def_mfa
+    text: "\xA1Escudo Gestor de Claves con MFA desplegado! El Post-It dej\xF3 de ser un riesgo: las credenciales ya no est\xE1n a la vista."
+    voice: "\xA1Escudo Gestor de Claves con eme efe a desplegado! El Post it dej\xF3 de ser un riesgo: las credenciales ya no est\xE1n a la vista."
+  - id: def_firewall
+    text: "\xA1Firewall de Aislamiento activado! El Switch qued\xF3 sellado: ninguna PC de la oficina puede alcanzar la red SWIFT."
+    voice: "\xA1F\xE1irwol de Aislamiento activado! El suich qued\xF3 sellado: ninguna pe ce de la oficina puede alcanzar la red Suift."
+  - id: all_evidence
+    text: "\xA1Excelente! Reuniste las 5 evidencias. Cuando quieras ver tu resultado, mira el bot\xF3n Finalizar Escenario."
+    voice: "\xA1Excelente! Reuniste las cinco evidencias. Cuando quieras ver tu resultado, mira el bot\xF3n Finalizar Escenario."
+  - id: all_defense
+    text: "\xA1Las 3 defensas est\xE1n activas! Cero PCs infectadas y cero d\xF3lares perdidos. Cuando quieras, finaliza el escenario."
+    voice: "\xA1Las tres defensas est\xE1n activas! Cero pe ces infectadas y cero d\xF3lares perdidos. Cuando quieras, finaliza el escenario."
+  - id: final_attack
+    text: "Resultado en Modo Ataque: el correo infect\xF3 3 PCs y dej\xF3 951 millones de d\xF3lares en riesgo. Prueba ahora el Modo Defensa 2026 y mira la diferencia."
+    voice: "Resultado en Modo Ataque: el correo infect\xF3 tres pe ces y dej\xF3 novecientos cincuenta y un millones de d\xF3lares en riesgo. Prueba ahora el Modo Defensa dos mil veintis\xE9is y mira la diferencia."
+  - id: final_defense
+    text: "Resultado en Modo Defensa: cero PCs infectadas y cero d\xF3lares perdidos. Los 3 controles cambiaron el final de la historia."
+    voice: "Resultado en Modo Defensa: cero pe ces infectadas y cero d\xF3lares perdidos. Los tres controles cambiaron el final de la historia."
+  - id: final_partial
+    text: Terminaste el escenario. Revisa tu resumen y vuelve a intentarlo para completar las 5 evidencias y los 3 controles.
+    voice: Terminaste el escenario. Revisa tu resumen y vuelve a intentarlo para completar las cinco evidencias y los tres controles.
+  - id: credits
+    text: "Estos son los recursos y cr\xE9ditos utilizados en este escenario."
+    voice: 
+  - id: restart
+    text: "Reiniciando el escenario. \xA1Vamos otra vez!"
+    voice: 
+  credits:
+  - "ANDES-SIM VR \xB7 Escenario 01 \xB7 Oficina de Pagos del BANCO ANDINO (entidad ficticia)."
+  - Caso basado en el robo al Banco de Bangladesh (2016) y la denuncia del FBI (2018).
+  - "Personajes, correos, cuentas y datos: inventados (Ley 29733). Solo simulaci\xF3n defensiva."
+  - "Modelos 3D, materiales, texturas, \xEDconos y sonidos: generados por c\xF3digo C# (sin assets de terceros)."
+  - "Voz de ANDES-BOT: Microsoft Helena (es-ES), s\xEDntesis local con System.Speech."
+  - "Google Cardboard XR Plugin for Unity 1.36 \xB7 Apache-2.0 \xB7 Google LLC."
+  - "Unity 6 \xB7 Universal RP \xB7 Input System \xB7 UGUI (fuente integrada de Unity)."
+  - "Asistencia de IA: Antigravity (Google DeepMind) para c\xF3digo y dise\xF1o de escena."

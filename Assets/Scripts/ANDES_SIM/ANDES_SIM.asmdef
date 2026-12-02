@@ -1,0 +1,19 @@
+{
+    "name": "ANDES_SIM",
+    "rootNamespace": "",
+    "references": [
+        "Google.XR.Cardboard",
+        "Unity.InputSystem",
+        "Unity.XR.Management",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
